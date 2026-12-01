@@ -121,15 +121,18 @@ a campaign to a zip and import one. It can read a campaign's Quick reference, ne
 What may come next. Nothing here is promised or dated; the order is the one I currently plan to follow, and it can
 change. Finished work is listed in [`docs/design-principles.md`](docs/design-principles.md) §11.
 
-**Later**
+**Next**
 
-- [ ] **Random generators**: loot and encounters rolled from the tables and notes in your own Codex; a simple dungeon
-      builder after that.
+- [ ] **Custom blocks in notes**: stat blocks, actions and other game elements written in Markdown and shown as
+      structured blocks, so the numbers and abilities you need at the table are easy to read and to manage.
+- [ ] **Print a note**: save a note as a PDF, or print it, laid out for paper.
+- [ ] **Share with players**: serve a note, a map or a folder (handouts, sheets) to the players' phones over your Wi-Fi,
+      read only, and only while you switch it on. It needs a security design first.
 
 **Exploring**
 
-- [ ] **Share with players**: serve a note or a folder (handouts, sheets) to the players' phones over your Wi-Fi, read
-      only, and only while you switch it on. It needs a security design first.
+- [ ] **Random generators**: loot and encounters rolled from the tables and notes in your own Codex; a simple dungeon
+      builder after that.
 - [ ] **Local AI assistant**: an assistant inside the app that runs on your computer, with no cloud needed.
 - [ ] **Campaign graph**: how the sections and notes of a whole campaign link together, from the overview page, built
       to stay fast on a campaign with thousands of files.
