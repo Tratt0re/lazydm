@@ -4,10 +4,9 @@ import { TUMBLE_STEPS, tumbleDelayMs } from '@/config/dice.config';
 
 import { DiceRollerService } from './dice-roller.service';
 
-const WHOLE_TUMBLE_MS = Array.from({ length: TUMBLE_STEPS }, (_, step) => tumbleDelayMs(step)).reduce(
-  (sum, delay) => sum + delay,
-  0,
-);
+const WHOLE_TUMBLE_MS = Array.from({ length: TUMBLE_STEPS }, (_, step) =>
+  tumbleDelayMs(step),
+).reduce((sum, delay) => sum + delay, 0);
 
 describe('DiceRollerService', () => {
   beforeEach(() => {
