@@ -1039,7 +1039,7 @@ function createMcpServer({ allowWrite, allowDelete = false, roots = null, contro
   const scope = createScopeGuard(roots);
   const c = controllers ?? loadControllers();
   const server = new McpServer(
-    { name: 'lazydm', version: '1.0.0' },
+    { name: 'lazydm', version: '1.1.0' },
     {
       instructions:
         'LazyDM is a note app for Dungeon Masters. The vault is a folder of .md notes grouped in campaigns ' +
