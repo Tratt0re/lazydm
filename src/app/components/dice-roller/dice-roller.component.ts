@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  effect,
-  ElementRef,
-  inject,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, ViewEncapsulation } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import {
@@ -48,7 +41,67 @@ const DIE_NUMBER_OFFSET: Readonly<Partial<Record<DieFaces, string>>> = {
   selector: 'app-dice-roller',
   imports: [TranslatePipe, ArcTechButtonComponent, ArcTechIconComponent, ArcTechTooltipImports],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
   host: { class: 'flex flex-col gap-5 px-6 pt-2 pb-6' },
+  styles: `
+    /* A die button: down while it is pressed, back up when it is released (a small spring on the way up). */
+    app-dice-roller .dice-button {
+      transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    app-dice-roller .dice-button:active {
+      transform: scale(0.88);
+      transition-duration: 70ms;
+      transition-timing-function: ease-out;
+    }
+
+    /* The total while a die tumbles: the number changes each step, so it needs to look like it is moving. */
+    app-dice-roller .dice-tumbling {
+      animation: dice-tick 90ms ease-out infinite;
+    }
+
+    @keyframes dice-tick {
+      0% {
+        transform: translateY(-5px);
+        opacity: 0.55;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* The newest roll settles into the top of the list. */
+    app-dice-roller .dice-roll-in {
+      animation: dice-roll-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes dice-roll-in {
+      from {
+        transform: translateY(-8px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      app-dice-roller .dice-button,
+      app-dice-roller .dice-button:active {
+        transition: none;
+        transform: none;
+      }
+
+      app-dice-roller .dice-tumbling,
+      app-dice-roller .dice-roll-in {
+        animation: none;
+      }
+    }
+  `,
   template: `
     <div class="border-b border-border-subtle pb-3">
       <div class="mb-2 flex items-center justify-between gap-3">
@@ -110,7 +163,12 @@ const DIE_NUMBER_OFFSET: Readonly<Partial<Record<DieFaces, string>>> = {
           </button>
           <span
             class="font-display text-[96px] leading-[0.9] font-bold tracking-[0.01em] tabular-nums"
-            [class]="dice.rolls().length === 0 && dice.modifier() === 0 ? 'text-muted-foreground' : 'text-foreground-strong'"
+            [class]="
+              dice.rolls().length === 0 && dice.modifier() === 0 && !dice.isTumbling()
+                ? 'text-muted-foreground'
+                : 'text-foreground-strong'
+            "
+            [class.dice-tumbling]="dice.isTumbling()"
           >
             {{ dice.total() }}
           </span>
@@ -126,11 +184,15 @@ const DIE_NUMBER_OFFSET: Readonly<Partial<Record<DieFaces, string>>> = {
       }
     </div>
 
-    <div class="grid grid-cols-4 gap-2" role="group" [attr.aria-label]="'dice.rollGroup' | translate">
+    <div
+      class="grid grid-cols-4 gap-2"
+      role="group"
+      [attr.aria-label]="'dice.rollGroup' | translate"
+    >
       @for (faces of faceList; track faces) {
         <button
           type="button"
-          class="group relative grid h-[68px] cursor-pointer place-items-center text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring active:text-primary-foreground"
+          class="dice-button group relative grid h-[68px] cursor-pointer place-items-center text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring active:text-primary-foreground"
           [attr.aria-label]="label(faces)"
           [arcTooltip]="label(faces)"
           (click)="dice.roll(faces)"
@@ -180,14 +242,23 @@ const DIE_NUMBER_OFFSET: Readonly<Partial<Record<DieFaces, string>>> = {
       @if (dice.rolls().length === 0) {
         <p class="py-0.5 text-[13px] text-muted-foreground">{{ 'dice.empty' | translate }}</p>
       } @else {
-        <ul #list class="flex max-h-[190px] flex-col gap-0.5 overflow-auto">
-          @for (roll of dice.rolls(); track $index) {
+        <ul class="flex max-h-[190px] flex-col gap-0.5 overflow-auto">
+          @for (roll of dice.newestFirst(); track roll; let first = $first) {
             @let natural = naturalOf(roll);
-            <li class="flex items-center gap-2 py-[3px] font-mono text-[13px] tabular-nums">
+            <li
+              class="flex items-center gap-2 py-[3px] font-mono text-[13px] tabular-nums"
+              [class.dice-roll-in]="first"
+            >
               <span class="w-11 text-muted-foreground">d{{ roll.faces }}</span>
               <span
                 class="font-medium"
-                [class]="natural === 'nat20' ? 'text-success' : natural === 'nat1' ? 'text-destructive' : 'text-foreground'"
+                [class]="
+                  natural === 'nat20'
+                    ? 'text-success'
+                    : natural === 'nat1'
+                      ? 'text-destructive'
+                      : 'text-foreground'
+                "
               >
                 {{ roll.value }}
               </span>
@@ -216,18 +287,6 @@ export class AppDiceRollerComponent {
   protected readonly naturalOf = (roll: DiceRoll) => naturalOf(roll);
 
   private readonly translate = inject(TranslateService);
-  private readonly list = viewChild<ElementRef<HTMLElement>>('list');
-
-  constructor() {
-    // The newest roll is at the bottom of the list: keep it in view.
-    effect(() => {
-      this.dice.rolls();
-      const list = this.list()?.nativeElement;
-      if (list) {
-        queueMicrotask(() => (list.scrollTop = list.scrollHeight));
-      }
-    });
-  }
 
   /** Name of a die button for the tooltip and the screen reader: its face shows only the number. */
   protected label(faces: number): string {

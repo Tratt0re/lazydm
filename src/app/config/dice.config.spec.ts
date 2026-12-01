@@ -9,6 +9,9 @@ import {
   MODIFIER_MIN,
   naturalOf,
   rollDie,
+  TUMBLE_STEPS,
+  tumbleDelayMs,
+  tumbleValues,
 } from './dice.config';
 
 describe('DICE_FACES', () => {
@@ -107,5 +110,66 @@ describe('naturalOf', () => {
     expect(naturalOf({ faces: 6, value: 1 })).toBeNull();
     expect(naturalOf({ faces: 100, value: 100 })).toBeNull();
     expect(naturalOf({ faces: 2, value: 1 })).toBeNull();
+  });
+});
+
+/** A small repeatable random source, so a test can run many rolls and always get the same ones. */
+function seeded(seed: number): () => number {
+  let state = seed;
+  return () => {
+    state = (state * 1664525 + 1013904223) % 4294967296;
+    return state / 4294967296;
+  };
+}
+
+describe('tumbleValues', () => {
+  it('gives one value per step, every one a face of the die', () => {
+    for (const faces of DICE_FACES) {
+      const random = seeded(faces);
+      for (let run = 0; run < 50; run += 1) {
+        const values = tumbleValues(faces, TUMBLE_STEPS, random);
+        expect(values).toHaveLength(TUMBLE_STEPS);
+        for (const value of values) {
+          expect(Number.isInteger(value)).toBe(true);
+          expect(value).toBeGreaterThanOrEqual(1);
+          expect(value).toBeLessThanOrEqual(faces);
+        }
+      }
+    }
+  });
+
+  it('never shows the same number twice in a row, so every step visibly changes', () => {
+    for (const faces of DICE_FACES) {
+      const random = seeded(100 + faces);
+      for (let run = 0; run < 50; run += 1) {
+        const values = tumbleValues(faces, TUMBLE_STEPS, random);
+        values.slice(1).forEach((value, index) => expect(value).not.toBe(values[index]));
+      }
+    }
+  });
+
+  it('flips a coin back and forth between 1 and 2', () => {
+    expect(tumbleValues(2, 4, () => 0)).toEqual([1, 2, 1, 2]);
+  });
+
+  it('is empty for no steps', () => {
+    expect(tumbleValues(20, 0, Math.random)).toEqual([]);
+  });
+});
+
+describe('tumbleDelayMs', () => {
+  it('slows down towards the landing, like a die losing speed', () => {
+    for (let step = 1; step < TUMBLE_STEPS; step += 1) {
+      expect(tumbleDelayMs(step)).toBeGreaterThan(tumbleDelayMs(step - 1));
+    }
+  });
+
+  it('keeps the whole tumble short enough to wait for at the table', () => {
+    const total = Array.from({ length: TUMBLE_STEPS }, (_, step) => tumbleDelayMs(step)).reduce(
+      (sum, delay) => sum + delay,
+      0,
+    );
+    expect(total).toBeGreaterThan(300);
+    expect(total).toBeLessThan(800);
   });
 });

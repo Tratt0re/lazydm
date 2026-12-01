@@ -51,3 +51,33 @@ export function naturalOf(roll: DiceRoll): NaturalRoll | null {
 
   return roll.value === 20 ? 'nat20' : roll.value === 1 ? 'nat1' : null;
 }
+
+/** How many numbers the total runs through before it lands on the real result. */
+export const TUMBLE_STEPS = 7;
+
+/**
+ * The numbers shown while a roll tumbles: `steps` values, each a face of the die and none equal to the one before it,
+ * so every step visibly changes. A coin can only flip between 1 and 2. They are for show: the real result was already
+ * rolled, and the tumble ends on it.
+ */
+export function tumbleValues(faces: number, steps: number, random: () => number): number[] {
+  const values: number[] = [];
+  let previous = 0;
+  for (let step = 0; step < steps; step += 1) {
+    let value = rollDie(faces, random);
+    if (value === previous) {
+      // Step to the next face (wrapping round) rather than rolling again: it always terminates.
+      value = (value % faces) + 1;
+    }
+
+    values.push(value);
+    previous = value;
+  }
+
+  return values;
+}
+
+/** Time in ms to show step `step` of the tumble: it starts fast and slows down towards the landing, like a die. */
+export function tumbleDelayMs(step: number): number {
+  return 30 + step * 14;
+}
