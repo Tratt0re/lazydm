@@ -1778,6 +1778,23 @@
       "quickReference": "Ouvrir la Référence rapide"
     }
   },
+  "dice": {
+    "title": "Dés",
+    "open": "Lancer les dés",
+    "total": "Total",
+    "modifier": "Modificateur",
+    "modifierDecrease": "Diminuer le modificateur",
+    "modifierIncrease": "Augmenter le modificateur",
+    "sumWithoutModifier": "Dés, sans modificateur",
+    "rolls": "Jets",
+    "empty": "Appuie sur un dé pour le lancer. Chaque résultat s’ajoute au total.",
+    "reset": "Réinitialiser",
+    "rollGroup": "Lancer un dé",
+    "rollDie": "Lancer un d{{faces}}",
+    "flipCoin": "Lancer une pièce (d2)",
+    "nat20": "Nat 20",
+    "nat1": "Nat 1"
+  },
   "menu": {
     "titles": {
       "file": "Fichier",

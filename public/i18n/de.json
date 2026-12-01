@@ -1778,6 +1778,23 @@
       "quickReference": "Die Schnellreferenz öffnen"
     }
   },
+  "dice": {
+    "title": "Würfel",
+    "open": "Würfeln",
+    "total": "Summe",
+    "modifier": "Modifikator",
+    "modifierDecrease": "Modifikator verringern",
+    "modifierIncrease": "Modifikator erhöhen",
+    "sumWithoutModifier": "Würfel, ohne Modifikator",
+    "rolls": "Würfe",
+    "empty": "Tippe auf einen Würfel, um zu würfeln. Jedes Ergebnis wird zur Summe addiert.",
+    "reset": "Zurücksetzen",
+    "rollGroup": "Einen Würfel werfen",
+    "rollDie": "Einen W{{faces}} werfen",
+    "flipCoin": "Eine Münze werfen (W2)",
+    "nat20": "Nat 20",
+    "nat1": "Nat 1"
+  },
   "menu": {
     "titles": {
       "file": "Ablage",

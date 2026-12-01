@@ -1778,6 +1778,23 @@
       "quickReference": "打开快速参考"
     }
   },
+  "dice": {
+    "title": "骰子",
+    "open": "掷骰子",
+    "total": "总计",
+    "modifier": "调整值",
+    "modifierDecrease": "减少调整值",
+    "modifierIncrease": "增加调整值",
+    "sumWithoutModifier": "骰点合计（不含调整值）",
+    "rolls": "掷骰记录",
+    "empty": "点按一个骰子即可掷出，每次结果都会加到总计中。",
+    "reset": "重置",
+    "rollGroup": "掷一个骰子",
+    "rollDie": "掷 d{{faces}}",
+    "flipCoin": "抛硬币 (d2)",
+    "nat20": "天然 20",
+    "nat1": "天然 1"
+  },
   "menu": {
     "titles": {
       "file": "文件",

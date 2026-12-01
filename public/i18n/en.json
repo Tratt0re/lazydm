@@ -1778,6 +1778,23 @@
       "quickReference": "Open the Quick reference"
     }
   },
+  "dice": {
+    "title": "Dice",
+    "open": "Dice roller",
+    "total": "Total",
+    "modifier": "Modifier",
+    "modifierDecrease": "Decrease the modifier",
+    "modifierIncrease": "Increase the modifier",
+    "sumWithoutModifier": "Dice, without modifier",
+    "rolls": "Rolls",
+    "empty": "Press a die to roll it. Each result is added to the total.",
+    "reset": "Reset",
+    "rollGroup": "Roll a die",
+    "rollDie": "Roll a d{{faces}}",
+    "flipCoin": "Flip a coin (d2)",
+    "nat20": "Nat 20",
+    "nat1": "Nat 1"
+  },
   "menu": {
     "titles": {
       "file": "File",

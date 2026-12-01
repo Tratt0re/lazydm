@@ -32,6 +32,19 @@
         <arc-icon arcType="book-open" />
       </button>
       <app-header-search />
+      <button
+        type="button"
+        arc-button
+        arcType="ghost"
+        arcSize="sm"
+        class="size-8"
+        [attr.aria-label]="'dice.open' | translate"
+        arcPosition="bottom"
+        [arcTooltip]="'dice.open' | translate"
+        (click)="diceSheet.toggle()"
+      >
+        <arc-icon arcType="dices" />
+      </button>
     </div>
   } @else {
     <span></span>

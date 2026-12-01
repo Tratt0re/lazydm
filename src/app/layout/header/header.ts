@@ -15,6 +15,7 @@ import { matchesShortcut, withShortcut } from '@/config/shortcuts.config';
 import { HeaderSearchComponent } from '@/components/header-search/header-search.component';
 import { type AppSheetKind, AppSheetService } from '@/services/app-sheet.service';
 import { McpService } from '@/services/mcp.service';
+import { DiceRollerSheetService } from '@/services/dice-roller-sheet.service';
 import { ShortcutsSheetService } from '@/services/shortcuts-sheet.service';
 import { VaultService } from '@/services/vault.service';
 import { WorkspaceService } from '@/services/workspace.service';
@@ -64,6 +65,7 @@ export class Header {
   protected readonly withShortcut = withShortcut;
   protected readonly workspace = inject(WorkspaceService);
   protected readonly shortcutsSheet = inject(ShortcutsSheetService);
+  protected readonly diceSheet = inject(DiceRollerSheetService);
   private readonly mcp = inject(McpService);
   /** Only while the MCP feature is switched on (it is off by default); green while the server runs, red when stopped. */
   protected readonly mcpState = computed(() => {

@@ -1778,6 +1778,23 @@
       "quickReference": "Apri il Riferimento rapido"
     }
   },
+  "dice": {
+    "title": "Dadi",
+    "open": "Tira i dadi",
+    "total": "Totale",
+    "modifier": "Modificatore",
+    "modifierDecrease": "Diminuisci il modificatore",
+    "modifierIncrease": "Aumenta il modificatore",
+    "sumWithoutModifier": "Dadi, senza modificatore",
+    "rolls": "Tiri",
+    "empty": "Premi un dado per tirarlo. Ogni risultato si somma al totale.",
+    "reset": "Azzera",
+    "rollGroup": "Tira un dado",
+    "rollDie": "Tira un d{{faces}}",
+    "flipCoin": "Lancia una moneta (d2)",
+    "nat20": "Nat 20",
+    "nat1": "Nat 1"
+  },
   "menu": {
     "titles": {
       "file": "File",

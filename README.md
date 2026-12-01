@@ -55,6 +55,8 @@ links to it. Before the session, **Review** shows you any broken links that need
 - **Compendium** keeps shared systems and content ready to copy into any campaign.
 - **Assets**: paste or drop images, audio and PDFs into your notes. Audio plays inline and PDFs open in the system
   viewer.
+- **Dice roller** next to the search: a coin and the usual dice, each press rolls and adds to the total, with a
+  modifier. A companion for the moments a physical die is not at hand, not a replacement for yours.
 - **Search** from the header, and file actions everywhere: rename, copy, move and delete (to the system Trash).
 - **Export and import a campaign** as one plain `.zip`: its notes, assets, encounters, maps, templates, AI Agents rules
   and the settings it owns, never the party roster. Hand it to another DM or move it to another Codex; it always arrives
@@ -121,7 +123,6 @@ change. Finished work is listed in [`docs/design-principles.md`](docs/design-pri
 
 **Later**
 
-- [ ] **Dice roller**: a small button for the rare moments a physical die is not at hand.
 - [ ] **Random generators**: loot and encounters rolled from the tables and notes in your own Codex; a simple dungeon
       builder after that.
 
